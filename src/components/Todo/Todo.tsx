@@ -6,6 +6,7 @@ import {
     View,
     FlatList,
     TouchableOpacity,
+    Pressable,
 } from 'react-native';
 import AsyncStorage from '@amazon-devices/react-native-async-storage__async-storage';
 import { Goal } from './Todo.interface';
@@ -14,6 +15,8 @@ export const Todo = () => {
     const [enteredGoalText, setEnteredGoalText] = useState<string>('');
     const [courseGoals, setCourseGoals] = useState<Goal[]>([]);
     const [editGoalId, setEditGoalId] = useState<string | null>(null);
+    const [isFocused, setIsFocused] = useState<boolean>(false);
+    const [addBtnIsFocused, setAddBtnIsFocused] = useState<boolean>(false);
 
     useEffect(() => {
         getData();
@@ -119,20 +122,30 @@ export const Todo = () => {
 
                 <View style={styles.inputRow}>
                     <TextInput
-                        style={styles.textInput}
+                        style={[
+                            styles.textInput,
+                            isFocused && styles.textInputFocused, // apply when focused
+                        ]}
                         placeholder="Add your task"
                         placeholderTextColor="#999"
                         onChangeText={goalInputHandler}
                         value={enteredGoalText}
+                        onFocus={() => setIsFocused(true)}
+                        onBlur={() => setIsFocused(false)}
                     />
-                    <TouchableOpacity
+                    <Pressable
                         onPress={addGoalHandler}
-                        style={styles.addButton}
+                        style={[styles.addButton,
+                            addBtnIsFocused && styles.addBtnIsFocused,
+                        ]}
+                        onFocus={()=>setAddBtnIsFocused(true)}
+                        onBlur={()=>setAddBtnIsFocused(false)}
                     >
-                        <Text style={styles.addText}>
+                        <Text style={styles.addText}
+                        >
                             {editGoalId ? 'Update' : 'Add'}
                         </Text>
-                    </TouchableOpacity>
+                    </Pressable>
                 </View>
 
                 <FlatList
@@ -180,6 +193,8 @@ const styles = StyleSheet.create({
         marginBottom: 20,
     },
     textInput: {
+        borderWidth: 2,
+        borderColor: '#ddd',
         flex: 1,
         backgroundColor: '#f3f3f3',
         borderRadius: 25,
@@ -187,6 +202,18 @@ const styles = StyleSheet.create({
         paddingHorizontal: 20,
         fontSize: 16,
         color: '#333',
+    },
+    textInputFocused: {
+        borderColor: '#FF6F61',
+    },
+    addBtnIsFocused: {
+        borderWidth: 2,
+        borderColor: '#ddd',
+        shadowColor: '#000',
+        shadowOpacity: 0.3,
+        shadowOffset: { width: 2, height: 3 },
+        shadowRadius: 5,
+        elevation: 5,
     },
     addButton: {
         backgroundColor: '#FF6F61',
@@ -212,9 +239,9 @@ const styles = StyleSheet.create({
     circle: {
         width: 24,
         height: 24,
-        borderRadius: 12,
+        borderRadius: 100,
         borderWidth: 2,
-        borderColor: '#bbb',
+        borderColor: '#FF6F61',
         marginRight: 12,
         justifyContent: 'center',
         alignItems: 'center',

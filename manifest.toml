@@ -16,6 +16,7 @@ id = "com.amazondeveloper.myvegapp.main"
 runtime-module = "/com.amazon.kepler.keplerscript.runtime.loader_2@IKeplerScript_2_0"
 launch-type = "singleton"
 categories = ["com.amazon.category.main"]
-#Required for remote button events.
+
+[wants]
 [[wants.service]]
-id = "com.amazon.inputd.service"
+id = "com.amazon.inputmethod.service"
